@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maafkan Aku Sayang ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts background */
+        .heart-bg {
+            position: fixed;
+            top: -10%;
+            left: 0;
+            width: 100%;
+            height: 120%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.3);
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            animation: slideIn 1s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .main-heart {
+            font-size: 80px;
+            color: #e74c3c;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            10%, 30% {
+                transform: scale(1.1);
+            }
+            20%, 40% {
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .apology-text {
+            color: #34495e;
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            text-align: left;
+            padding: 0 20px;
+        }
+
+        .apology-text p {
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .button-container {
+            margin-top: 30px;
+        }
+
+        .forgive-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+            font-weight: bold;
+        }
+
+        .forgive-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(245, 87, 108, 0.6);
+        }
+
+        .forgive-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #f39c12;
+            animation: confetti-fall 3s linear;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .thank-you {
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .roses {
+            font-size: 40px;
+            margin: 20px 0;
+        }
+
+        .signature {
+            margin-top: 30px;
+            font-style: italic;
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+
+        /* Envelope animation */
+        .envelope {
+            width: 200px;
+            height: 150px;
+            margin: 20px auto;
+            position: relative;
+            animation: envelope-shake 2s ease-in-out infinite;
+        }
+
+        @keyframes envelope-shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+
+        .envelope-body {
+            width: 200px;
+            height: 120px;
+            background: #ecf0f1;
+            border: 3px solid #95a5a6;
+            border-radius: 5px;
+            position: absolute;
+            bottom: 0;
+        }
+
+        .envelope-flap {
+            width: 0;
+            height: 0;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            border-bottom: 80px solid #e74c3c;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform-origin: top;
+        }
+
+        .letter-peek {
+            width: 180px;
+            height: 100px;
+            background: white;
+            position: absolute;
+            top: -20px;
+            left: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            padding: 10px;
+            font-size: 12px;
+            color: #2c3e50;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <div class="heart-bg" id="heartBg"></div>
+    
+    <div class="container" id="mainContainer">
+        <div class="envelope">
+            <div class="letter-peek">
+                <strong>Untuk: Kekasihku Tersayang</strong><br>
+                Maafkan aku...
+            </div>
+            <div class="envelope-flap"></div>
+            <div class="envelope-body"></div>
+        </div>
+
+        <div class="main-heart">❤️</div>
+        <h1>Maafkan Aku Sayang</h1>
+        
+        <div class="apology-text">
+            <p>Halo sayangku yang paling berharga,</p>
+            
+            <p>Aku tahu aku telah melakukan kesalahan yang membuatmu kecewa. Kata-kata mungkin tidak cukup untuk mengungkapkan penyesalanku, tapi aku ingin kamu tahu bahwa <span class="highlight">aku benar-benar menyesal</span>.</p>
+            
+            <p>Setiap detik tanpa senyummu terasa seperti selamanya. Aku sadar bahwa aku telah menyakitimu, dan itu adalah hal terakhir yang ingin aku lakukan di dunia ini.</p>
+            
+            <p>Kamu adalah <span class="highlight">cahaya dalam hidupku</span>, dan aku tidak ingin kehilangan cahaya itu karena kebodohanku. Aku berjanji akan menjadi lebih baik, lebih perhatian, dan tidak akan mengulangi kesalahan yang sama.</p>
+            
+            <p>Bisakah kamu memberiku kesempatan untuk memperbaiki semuanya? Aku janji akan membuatmu tersenyum lagi.</p>
+        </div>
+
+        <div class="roses">🌹🌹🌹</div>
+
+        <div class="button-container">
+            <button class="forgive-btn" onclick="forgive()">
+                Aku Memaafkanmu ❤️
+            </button>
+        </div>
+
+        <div class="signature">
+            Dengan cinta dan penyesalan yang tulus,<br>
+            <strong>Kekasihmu yang menyesal</strong>
+        </div>
+    </div>
+
+    <div class="celebration hidden" id="celebration"></div>
+
+    <script>
+        // Create floating hearts background
+        function createFloatingHearts() {
+            const heartBg = document.getElementById('heartBg');
+            const hearts = ['❤️', '💕', '💖', '💗', '💝', '💞'];
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 15 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heartBg.appendChild(heart);
+            }
+        }
+
+        // Forgiveness function
+        function forgive() {
+            const container = document.getElementById('mainContainer');
+            const celebration = document.getElementById('celebration');
+            
+            // Create confetti
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = Math.random() * -50 + 'px';
+                confetti.style.background = `hsl(${Math.random() * 360}, 70%, 60%)`;
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                celebration.appendChild(confetti);
+            }
+            
+            celebration.classList.remove('hidden');
+            
+            // Change content
+            setTimeout(() => {
+                container.innerHTML = `
+                    <div class="thank-you">
+                        <div class="main-heart">💖</div>
+                        <h1>Terima Kasih Sayang!</h1>
+                        <div class="apology-text">
+                            <p style="text-align: center; font-size: 1.3em;">
+                                Kamu adalah anugerah terbesar dalam hidupku! ✨
+                            </p>
+                            <p style="text-align: center; font-size: 1.3em;">
+                                Aku berjanji akan menjadi yang terbaik untukmu! 💕
+                            </p>
+                            <p style="text-align: center; font-size: 1.3em;">
+                                <span class="highlight">I LOVE YOU SO MUCH!</span> 
+                            </p>
+                        </div>
+                        <div style="font-size: 60px; margin: 30px 0;">
+                            💑 🌹 💐 🎉
+                        </div>
+                        <div style="font-size: 1.2em; color: #e74c3c; font-weight: bold;">
+                            Selamanya milikmu ❤️
+                        </div>
+                    </div>
+                `;
+            }, 500);
+            
+            // Remove confetti after animation
+            setTimeout(() => {
+                celebration.innerHTML = '';
+                celebration.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Initialize
+        createFloatingHearts();
+
+        // Add sparkle effect on mouse move
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.95) {
+                const sparkle = document.createElement('div');
+                sparkle.textContent = '✨';
+                sparkle.style.position = 'fixed';
+                sparkle.style.left = e.clientX + 'px';
+                sparkle.style.top = e.clientY + 'px';
+                sparkle.style.pointerEvents = 'none';
+                sparkle.style.animation = 'fadeOut 1s ease-out';
+                sparkle.style.zIndex = '999';
+                document.body.appendChild(sparkle);
+                
+                setTimeout(() => sparkle.remove(), 1000);
+            }
+        });
+
+        // Add fadeOut animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                to {
+                    opacity: 0;
+                    transform: translateY(-30px);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
