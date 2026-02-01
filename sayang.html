@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<!-- saved from url=(0047)file:///C:/laragon/www/apologize/apologize.html -->
+<html lang="id"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Apologies</title>
+    <style>
+        :root {
+            --bg-black: #050505;
+            --card-gray: #1a1a1a;
+            --maroon: #5e0000;
+            --bright-maroon: #8b0000;
+            --text-silver: #d1d1d1;
+            --text-dim: #888888;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-silver);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background-color: var(--card-gray);
+            border: 1px solid #333;
+            border-radius: 20px;
+            padding: 40px 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            text-align: center;
+        }
+
+        .header-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--bright-maroon);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+
+        .divider {
+            height: 2px;
+            width: 100px;
+            background: var(--maroon);
+            margin: 20px auto;
+        }
+
+        /* Gallery System */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .photo-slot {
+            width: 100%;
+            height: 180px;
+            background: #111;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #444;
+            transition: 0.4s;
+        }
+
+        .photo-slot.large {
+            grid-column: span 2;
+            height: 300px;
+        }
+
+        .photo-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(50%);
+            transition: 0.5s;
+        }
+
+        .photo-slot:hover {
+            border-color: var(--bright-maroon);
+            transform: translateY(-5px);
+        }
+
+        .photo-slot:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.1);
+        }
+
+        /* Poetry Section */
+        .poetry {
+            font-style: italic;
+            line-height: 1.8;
+            color: var(--text-dim);
+            margin: 40px 0;
+            font-size: 1.1rem;
+        }
+
+        .poetry b {
+            color: var(--text-silver);
+        }
+
+        /* Buttons */
+        .interactive-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn-main {
+            background-color: var(--maroon);
+            color: white;
+            box-shadow: 0 4px 15px rgba(94, 0, 0, 0.4);
+        }
+
+        .btn-main:hover {
+            background-color: var(--bright-maroon);
+            transform: scale(1.02);
+        }
+
+        .btn-alt {
+            background: transparent;
+            color: var(--text-dim);
+            border: 1px solid #444;
+        }
+
+        .btn-alt:hover {
+            border-color: var(--maroon);
+            color: white;
+        }
+
+        #no-btn {
+            position: relative;
+            transition: 0.1s;
+        }
+
+        /* Hidden Message Area */
+        #reveal-box {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            background: #111;
+            border-top: 4px solid var(--maroon);
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        footer {
+            margin-top: 40px;
+            font-size: 0.8rem;
+            color: #444;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-title">Sayang, I'm Sorry</div>
+    <div class="divider"></div>
+
+    <div class="photo-slot large">
+    <img src="./sayang_files/gambar-1.jpg" alt="Foto Utama">
+</div>
+
+    <div class="poetry">
+        udah lebih dari 3 hari aku intropeksi diri, ternyata kebanyakan pertengkaran masalahnya di aku dan ternyata mas lebih sabar dari aku cuma aku gabisa lihat itu karena ego yg mas luapin. <b>aku minta maaf udah gagal jadi pasangan yg baik buat mas, but i promise kedepannya bakal lebih terbuka dan jujur sama mas.</b>"
+    </div>
+
+    <div class="gallery-grid">
+    <div class="photo-slot">
+        <img src="./sayang_files/gambar-2.jpg" alt="Memory 1">
+    </div>
+    <div class="photo-slot">
+        <img src="./sayang_files/gambar-3.jpg" alt="Memory 2">
+    </div>
+    <div class="photo-slot">
+        <img src="./sayang_files/gambar-4.jpg" alt="Memory 3">
+    </div>
+    <div class="photo-slot">
+        <img src="./sayang_files/gambar-5.jpg" alt="Memory 4">
+    </div>
+</div>
+    
+
+    <div class="poetry">
+        to be honest di deket mas aku ngerasa aman dan nyaman, segala masalah di hidupku hilang seketika, rasanya kaya aku menemukan rumahku selain keluargaku. aku bebas berekspresi aku bebas manja aku bebas jadi diriku sendiri di depan mas. aku sangat bersyukur mas hadir di hidupku sebagai pasanganku. <b>balik lagi yaa? ditahun ini kita sama-sama wujudin wishlist kita bareng-bareng!</b>"
+    </div>
+
+    <div class="interactive-section">
+        <button class="btn btn-main" onclick="reveal(&#39;love&#39;)">Open Hidden Messages</button>
+        <button class="btn btn-alt" onclick="reveal(&#39;promise&#39;)">I Promise</button>
+        <button class="btn btn-alt" id="no-btn" onmouseover="runAway()">Tetep Udahan Aja</button>
+    </div>
+
+    <div id="reveal-box"></div>
+</div>
+
+<footer>Created with love for you • 2026</footer>
+
+<script>
+    function reveal(type) {
+        const box = document.getElementById('reveal-box');
+        box.style.display = 'block';
+        
+        const messages = {
+            'love': 'sayaangg, maaf kalau selama ini aku kurang jujur dan terlalu egois sampai gabisa lihat besarnya sayangmu aku sadar aku salah, tapi tolong jangan biarin kesalahanku ngehapus semua kebaikan yang pernah ada. to be honest aku takut banget lihat caramu marah kemarin, tapi jauh di dalam lubuk hatiku, aku jauh lebih takut kehilangan mamas. mamas tau ga aku pengen di ultahku ada orang paling spesial yg aku inginkan, this is u babe, i need u. aku pengen kita baik-baik aja kedepannya. setelah aku pikir, aku sadar aku beruntung banget punya mas, mamas selalu ngasih rasa aman meski aku sempat terhasut rasa takutku sendiri karna drama yg mas buat hehe, and now aku ingin dunia tahu bahwa aku sangat bersyukur punya mas.',
+            'promise': "seperti yg mas sendiri bilang kalo pernah chtingan sama cewe bukan berarti seterusnya seperti itu begitu juga adek pernah gabisa jaga batasan dengan cowo lain bukan berarti seterusnya akan seperti itu. kali ini adek bener-bener janji untuk lebih ngejaga perasaan mas dan ngejaga batasan adek dengan lawan jenis dimanapun itu. dan adek janji juga untuk lebih jujur terbuka sama mas. lihat aja kedepannya perubahan adek. tolong percaya adek sekali lagi yaa dan tolong jangan permasalahin semua yg pernah terjadi kemaren. kasih adek kesempatan buat buktiin itu semua ya sayang?"
+        };
+
+        box.innerHTML = `<p style="color:white; line-height:1.6">${messages[type]}</p>`;
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    function runAway() {
+        const btn = document.getElementById('no-btn');
+        // Menghitung posisi acak namun tetap dalam batas layar
+        const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+        
+        btn.style.position = 'fixed';
+        btn.style.left = x + 'px';
+        btn.style.top = y + 'px';
+        btn.innerHTML = "Wlee Gabisa Udahan Ternyata😜";
+    }
+</script>
+
+
+</body></html>
